@@ -1,0 +1,1 @@
+{"code":"ENOTFOUND","errno":-3008,"hostname":"db","level":"error","message":"Database connection failed getaddrinfo ENOTFOUND db","stack":"Error: getaddrinfo ENOTFOUND db\n    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:120:26)","syscall":"getaddrinfo","timestamp":"2025-11-27T07:41:18.594Z"}

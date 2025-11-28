@@ -1,0 +1,38 @@
+:root {
+  /* Primary Brand Colors */
+  --miftah-gold: #D4A017;
+  --miftah-charcoal: #0F1A1F;
+
+  /* Backgrounds */
+  --bg-primary: #0F1A1F;
+  --bg-secondary: #1C2A33;
+  --bg-card: #1C2A33;
+  --bg-light: #F4F6F7;
+
+  /* Text Colors */
+  --text-main: #F4F6F7;
+  --text-muted: #A8B0B5;
+  --text-invert: #0F1A1F;
+
+  /* Border */
+  --border-color: #2F3E46;
+
+  /* Semantic Colors */
+  --success: #3FBF7F;
+  --info: #2986CC;
+  --error: #CC3A3A;
+  --warning: #E49B27;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 8px rgba(0,0,0,0.15);
+  --shadow-strong: 0 4px 16px rgba(0,0,0,0.25);
+
+  /* Radiuses */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Timing */
+  --transition-fast: 0.15s ease;
+  --transition-medium: 0.25s ease;
+}

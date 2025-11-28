@@ -1,0 +1,450 @@
+openapi: 3.0.2
+info:
+  title: Miftah Secret Management API
+  description: >
+    Secure secret storage and sharing web application.
+    Includes AES encryption, Google SSO, JWT cookies, and secure sharing links.
+  version: 1.0.0
+
+servers:
+  - url: https://localhost:5000/api/v1
+    description: Development Server
+
+paths:
+
+  ############################################################
+  # AUTHENTICATION
+  ############################################################
+
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Create an account
+      description: Creates a user using email + password. Password is hashed using bcrypt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthCredentials'
+            example:
+              email: "test@example.com"
+              password: "StrongPassword123"
+      responses:
+        201:
+          description: User account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "account_created"
+                data:
+                  userId: "acbd1234"
+        400:
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        409:
+          description: Email already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login using email and password
+      description: Validates user credentials and issues JWT access/refresh tokens via HttpOnly cookies.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthCredentials'
+            example:
+              email: "test@example.com"
+              password: "StrongPassword123"
+      responses:
+        200:
+          description: Login successful, cookies set
+          headers:
+            Set-Cookie:
+              description: Cookies containing accessToken & refreshToken
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "login_successful"
+                data:
+                  userId: "acbd1234"
+        401:
+          description: Authentication failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/google/url:
+    get:
+      tags: [Auth]
+      summary: Generate Google OAuth2 URL
+      description: Returns URL for Google login.
+      responses:
+        200:
+          description: Google OAuth URL generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+              example:
+                url: "https://accounts.google.com/o/oauth2/auth?client_id=XYZ"
+
+  /auth/google/callback:
+    get:
+      tags: [Auth]
+      summary: Google OAuth2 callback handler
+      description: Handles Google login and sets JWT cookies.
+      responses:
+        200:
+          description: Google login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "google_login_successful"
+        401:
+          description: Google authentication failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      description: Uses refreshToken cookie to generate a new access token.
+      responses:
+        200:
+          description: Token refreshed
+          headers:
+            Set-Cookie:
+              description: New access token cookie
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "token_refreshed"
+        401:
+          description: Invalid or expired refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout user
+      description: Clears access and refresh cookies.
+      responses:
+        200:
+          description: Logout successful
+          headers:
+            Set-Cookie:
+              description: Clears cookies
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "logout_successful"
+
+  ############################################################
+  # SECRETS
+  ############################################################
+
+  /secrets:
+    get:
+      tags: [Secrets]
+      summary: List all secrets
+      description: Returns metadata only. AES-encrypted values are not included.
+      responses:
+        200:
+          description: List of secrets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SecretMetadata'
+              example:
+                - id: "1"
+                  name: "Github Token"
+                  createdAt: "2024-02-01T10:00:00Z"
+                  updatedAt: "2024-02-01T10:00:00Z"
+        401:
+          description: Unauthorized
+
+    post:
+      tags: [Secrets]
+      summary: Create a new secret
+      description: Stores a secret encrypted with AES.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSecret'
+            example:
+              name: "Github Token"
+              value: "ghp_123456SECRET"
+      responses:
+        201:
+          description: Secret created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "secret_created"
+                data:
+                  id: "1"
+        400:
+          description: Invalid input
+
+  /secrets/{id}:
+    get:
+      tags: [Secrets]
+      summary: Retrieve a secret
+      description: Returns decrypted secret data.
+      parameters:
+        - in: path
+          name: id
+          schema: { type: string }
+          required: true
+      responses:
+        200:
+          description: Secret retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Secret'
+              example:
+                id: "1"
+                name: "Github Token"
+                value: "ghp_123456SECRET"
+                createdAt: "2024-02-01T10:00:00Z"
+        404:
+          description: Secret not found
+
+    put:
+      tags: [Secrets]
+      summary: Update a secret
+      description: Updates name or value (AES encrypted).
+      parameters:
+        - in: path
+          name: id
+          schema: { type: string }
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSecret'
+            example:
+              name: "Github Token Updated"
+              value: "newValue123"
+      responses:
+        200:
+          description: Secret updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "secret_updated"
+        404:
+          description: Secret not found
+
+    delete:
+      tags: [Secrets]
+      summary: Delete a secret
+      description: Permanently deletes a secret.
+      parameters:
+        - in: path
+          name: id
+          schema: { type: string }
+          required: true
+      responses:
+        200:
+          description: Secret deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+              example:
+                success: true
+                message: "secret_deleted"
+
+  ############################################################
+  # SECRET SHARING
+  ############################################################
+
+  /secrets/{id}/share:
+    post:
+      tags: [Sharing]
+      summary: Generate a share URL
+      description: >
+        Generates a pre-signed URL using UUID + expiry + HMAC signature.
+        Secret itself remains AES-encrypted and revealed only on access.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expiresIn:
+                  type: integer
+                  description: Expiration time in seconds
+            example:
+              expiresIn: 300
+      responses:
+        200:
+          description: Share URL generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+              example:
+                url: "https://localhost:5000/api/v1/share/MOCKTOKEN123"
+
+  /share/{token}:
+    get:
+      tags: [Sharing]
+      summary: Access shared secret
+      description: Public endpoint. No login required.
+      parameters:
+        - in: path
+          name: token
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Shared secret retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedSecret'
+              example:
+                name: "Github Token"
+                value: "ghp_123456SECRET"
+        404:
+          description: Invalid or expired share token
+
+############################################################
+# COMPONENTS
+############################################################
+
+components:
+  schemas:
+
+    BaseResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        data:
+          type: object
+          nullable: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+        error:
+          type: string
+          example: "INVALID_CREDENTIALS"
+
+    AuthCredentials:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    SecretMetadata:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    Secret:
+      allOf:
+        - $ref: '#/components/schemas/SecretMetadata'
+        - type: object
+          properties:
+            value: { type: string }
+
+    CreateSecret:
+      type: object
+      required: [name, value]
+      properties:
+        name: { type: string }
+        value: { type: string }
+
+    UpdateSecret:
+      type: object
+      properties:
+        name: { type: string }
+        value: { type: string }
+
+    SharedSecret:
+      type: object
+      properties:
+        name: { type: string }
+        value: { type: string }

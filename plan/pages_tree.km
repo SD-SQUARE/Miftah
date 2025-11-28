@@ -1,0 +1,386 @@
+{
+    "root": {
+        "data": {
+            "id": "deivguz14u80",
+            "created": 1764185222985,
+            "text": "Pages",
+            "progress": null,
+            "priority": null,
+            "background": "#9bbb59",
+            "expandState": "expand"
+        },
+        "children": [
+            {
+                "data": {
+                    "id": "deivgzsarc00",
+                    "created": 1764185233462,
+                    "text": "Login",
+                    "layout_mind_offset": {
+                        "x": -331.99999010562914,
+                        "y": 126.99999621510523
+                    },
+                    "priority": null
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivi94y1xk0",
+                            "created": 1764185332182,
+                            "text": "email / password",
+                            "background": "#9bbb59"
+                        },
+                        "children": []
+                    },
+                    {
+                        "data": {
+                            "id": "deivj1a68j40",
+                            "created": 1764185393448,
+                            "text": "google SSO",
+                            "background": "#ffc000"
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            {
+                "data": {
+                    "id": "deivgzsarc00",
+                    "created": 1764185233462,
+                    "text": "Signup",
+                    "layout_mind_offset": {
+                        "x": -331.99999010562914,
+                        "y": 126.99999621510523
+                    },
+                    "priority": null
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivi94y1xk0",
+                            "created": 1764185332182,
+                            "text": "email / name/ password / confirm password",
+                            "background": "#9bbb59"
+                        },
+                        "children": []
+                    },
+                    {
+                        "data": {
+                            "id": "deivj1a68j40",
+                            "created": 1764185393448,
+                            "text": "google SSO",
+                            "background": "#ffc000"
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            {
+                "data": {
+                    "id": "deivkxynvg00",
+                    "created": 1764185542950,
+                    "text": "keylist"
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "key table",
+                            "background": "#b8cce4"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivl2zdbzc0",
+                                    "created": 1764185553877,
+                                    "text": "fields",
+                                    "background": "#b8cce4"
+                                },
+                                "children": [
+                                    {
+                                        "data": {
+                                            "id": "deivlnkp5jc0",
+                                            "created": 1764185598702,
+                                            "text": "secret name",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "data": {
+                                            "id": "deivlreak940",
+                                            "created": 1764185607022,
+                                            "text": "creation date ",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "data": {
+                                            "id": "deivlreak940",
+                                            "created": 1764185607022,
+                                            "text": "modification date ",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    }
+                                ]
+                            },
+                            {
+                                "data": {
+                                    "id": "deivl2zdbzc0",
+                                    "created": 1764185553877,
+                                    "text": "actions",
+                                    "background": "#b8cce4",
+                                    "expandState": "expand"
+                                },
+                                "children": [
+                                    {
+                                        "data": {
+                                            "id": "deivlnkp5jc0",
+                                            "created": 1764185598702,
+                                            "text": "edit",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "data": {
+                                            "id": "deivlreak940",
+                                            "created": 1764185607022,
+                                            "text": "delete",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "data": {
+                                            "id": "deivlticb740",
+                                            "created": 1764185611620,
+                                            "text": "view",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    },
+                                    {
+                                        "data": {
+                                            "id": "deivlvxkhp40",
+                                            "created": 1764185616895,
+                                            "text": "share",
+                                            "background": "#dbe5f1"
+                                        },
+                                        "children": []
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "data": {
+                            "id": "deivlbzxpfc0",
+                            "created": 1764185573502,
+                            "text": "add new key",
+                            "background": "#c2d69b"
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            {
+                "data": {
+                    "id": "deivkxynvg00",
+                    "created": 1764185542950,
+                    "text": "new key form",
+                    "expandState": "expand"
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "fields",
+                            "background": "#b8cce4"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlnkp5jc0",
+                                    "created": 1764185598702,
+                                    "text": "secret name",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            },
+                            {
+                                "data": {
+                                    "id": "deivlreak940",
+                                    "created": 1764185607022,
+                                    "text": "secret value",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "actions",
+                            "background": "#b8cce4",
+                            "expandState": "expand"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlbzxpfc0",
+                                    "created": 1764185573502,
+                                    "text": "save",
+                                    "background": "#c2d69b"
+                                },
+                                "children": []
+                            },
+                            {
+                                "data": {
+                                    "id": "deivlbzxpfc0",
+                                    "created": 1764185573502,
+                                    "text": "cancel",
+                                    "background": "#c2d69b"
+                                },
+                                "children": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "data": {
+                    "id": "deivkxynvg00",
+                    "created": 1764185542950,
+                    "text": "view key",
+                    "expandState": "expand"
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "fields",
+                            "background": "#b8cce4"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlnkp5jc0",
+                                    "created": 1764185598702,
+                                    "text": "secret name",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            },
+                            {
+                                "data": {
+                                    "id": "deivlreak940",
+                                    "created": 1764185607022,
+                                    "text": "secret value",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "actions",
+                            "background": "#b8cce4",
+                            "expandState": "expand"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlbzxpfc0",
+                                    "created": 1764185573502,
+                                    "text": "delete",
+                                    "background": "#c2d69b"
+                                },
+                                "children": []
+                            },
+                            {
+                                "data": {
+                                    "id": "deivlbzxpfc0",
+                                    "created": 1764185573502,
+                                    "text": "edit",
+                                    "background": "#c2d69b"
+                                },
+                                "children": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "data": {
+                    "id": "deivkxynvg00",
+                    "created": 1764185542950,
+                    "text": "sheared secret view",
+                    "expandState": "expand"
+                },
+                "children": [
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "fields",
+                            "background": "#b8cce4"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlnkp5jc0",
+                                    "created": 1764185598702,
+                                    "text": "secret name",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            },
+                            {
+                                "data": {
+                                    "id": "deivlreak940",
+                                    "created": 1764185607022,
+                                    "text": "secret value",
+                                    "background": "#dbe5f1"
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "data": {
+                            "id": "deivl2zdbzc0",
+                            "created": 1764185553877,
+                            "text": "actions",
+                            "background": "#b8cce4",
+                            "expandState": "expand"
+                        },
+                        "children": [
+                            {
+                                "data": {
+                                    "id": "deivlbzxpfc0",
+                                    "created": 1764185573502,
+                                    "text": "copy",
+                                    "background": "#c2d69b"
+                                },
+                                "children": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "template": "structure",
+    "theme": "fresh-green",
+    "version": "1.4.43"
+}
